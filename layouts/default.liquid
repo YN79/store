@@ -1,0 +1,62 @@
+<!doctype html>
+{%- comment -%}
+  The accent colour the store's owner picked in the dashboard (theme.json's `accent_color`
+  setting) replaces the stylesheet's `--color-price`, so prices and every `text-price` follow it.
+{%- endcomment %}
+<html lang="en" style="--color-price: {{ settings.accent_color }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {%- comment -%}
+      The page's title, description, link preview and schema.org data (snippets/seo-head.liquid).
+      `theme-color` tints Discord's card with the canvas colour (`--color-canvas`).
+    {%- endcomment %}
+    {% render 'seo-head' %}
+    <meta name="theme-color" content="#101010">
+    {%- comment -%}
+      The icon of the page's tab: the store's logo, at twice the size a tab draws it, or for a
+      store without one the ball its pages show in the logo's place (snippets/logo-placeholder.liquid).
+      Without it the browser asks for /favicon.ico, which no store serves, and logs a 404 on
+      every page.
+    {%- endcomment %}
+    {%- if store.logoImageUrl %}
+    <link rel="icon" href="{{ store.logoImageUrl | image_url: width: 64 }}">
+    {%- else %}
+    <link rel="icon" type="image/svg+xml" href="{{ 'store-icon.svg' | asset_url }}">
+    {%- endif %}
+    {%- comment -%}
+      The `.page-bg` aurora (bg.webp) is the LCP element, but only theme.css references it, so
+      the browser would find it after the stylesheet loads. Preload it and Inter with the same
+      URLs theme.css uses so each is fetched once.
+    {%- endcomment -%}
+    <link rel="preload" href="{{ 'bg.webp' | asset_url }}" as="image" type="image/webp" fetchpriority="high">
+    <link rel="preload" href="{{ 'inter-latin.woff2' | asset_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ 'theme.css' | asset_url }}">
+    {{ content_for_head }}
+  </head>
+  <body class="h-screen overflow-hidden antialiased p-2 bg-canvas">
+    <div class="page-bg bg-surface rounded-2xl h-full overflow-y-auto overscroll-none">
+      {%- comment -%}
+        The mark links Novinzo's site: a plain link a search engine follows, to the bare address,
+        named by the mark's `alt` alone. It opens a new tab, so the store stays open in this one.
+      {%- endcomment %}
+      <div class="flex justify-center sticky top-0 z-20">
+        <span class="notch inline-flex items-center gap-1.5 px-5 pb-2 pt-1 text-sm text-white/50">
+          Powered by
+          <a href="https://novinzo.com/" target="_blank" rel="noopener">
+            <img src="{{ 'novinzo.svg' | asset_url }}" alt="Novinzo" width="16" height="16">
+          </a>
+        </span>
+      </div>
+      <div class="container px-5 lg:px-8 flex flex-col gap-20 lg:gap-40 mx-auto">
+        {% section 'header' %}
+        <main id="main-content" class="flex flex-col gap-20" role="main">
+          {{ content_for_layout }}
+        </main>
+        {% section 'footer' %}
+      </div>
+    </div>
+    <nz-cart-drawer store-id="{{ store.id }}"></nz-cart-drawer>
+    {{ content_for_scripts }}
+  </body>
+</html>
