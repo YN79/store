@@ -373,3 +373,348 @@
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
 
+
+
+/* =========================================================
+   LUST SHOP — CHROME NOIR EDITION
+   Storefront + Novinzo hosted checkout/account components
+   ========================================================= */
+
+@theme {
+  --color-surface: #070B10;
+  --color-canvas: #05080D;
+  --color-panel: #0B131D;
+  --color-card: #101B27;
+  --color-well: #152231;
+  --color-price: #D9E0E7;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Novinzo's hosted checkout, cart, sign-in and order components read these tokens. */
+:root {
+  color-scheme: dark;
+  --nz-page: #070B10;
+  --nz-surface: #0D1722;
+  --nz-field: #111E2B;
+  --nz-ink: #E8EDF2;
+  --nz-accent: #D9E0E7;
+  --nz-on-accent: #080B0F;
+  --nz-focus: #AABAC9;
+  --nz-roundness: 0.8;
+}
+
+html, body {
+  background: #070B10;
+  color: #E8EDF2;
+  scroll-behavior: smooth;
+}
+
+body { min-height: 100vh; }
+::selection { background: #D9E0E7; color: #080B0F; }
+
+/* The supplied monochrome LUST SHOP artwork is the hero. The rest of the page
+   uses a subtle navy/black atmosphere so text and product images stay legible. */
+.page-bg {
+  background-color: #070B10;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(91 121 148 / 13%), transparent 36%),
+    radial-gradient(ellipse at 100% 42%, rgb(50 73 94 / 8%), transparent 35%),
+    linear-gradient(180deg, #080D13 0%, #070B10 48%, #05080D 100%);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-attachment: local;
+}
+
+.platform-page-shell {
+  min-height: 100dvh;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(91 121 148 / 13%), transparent 38%),
+    linear-gradient(180deg, #080D13 0%, #070B10 55%, #05080D 100%);
+}
+.platform-page-container {
+  width: min(100% - 32px, 1440px);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  gap: clamp(28px, 5vw, 64px);
+}
+.platform-page-main {
+  width: 100%;
+  max-width: 1160px;
+  margin-inline: auto;
+  flex: 1;
+  padding-block: clamp(8px, 2vw, 22px);
+}
+.platform-page-main > nz-checkout-form,
+.platform-page-main > nz-login-form,
+.platform-page-main > nz-orders-list,
+.platform-page-main > nz-order-detail,
+.platform-page-main > nz-subscriptions,
+.platform-page-main > nz-subscription-detail {
+  display: block;
+  width: 100%;
+}
+
+/* Hero artwork remains clean and unobstructed. */
+.hero-image-wrap {
+  border: 1px solid #354454;
+  border-radius: 8px;
+  background: #05080D;
+  box-shadow: 0 24px 80px rgb(0 0 0 / 48%), 0 0 35px rgb(124 154 180 / 8%);
+}
+.hero-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2048 / 682;
+  object-fit: cover;
+  object-position: center;
+}
+.hero-image-shade {
+  background: linear-gradient(180deg, rgb(0 0 0 / 3%), rgb(0 0 0 / 10%));
+}
+.hero-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: clamp(22px, 4vw, 42px) clamp(2px, 1vw, 10px) 4px;
+}
+.hero-intro-copy { max-width: 760px; }
+.hero-intro-copy h1 {
+  margin: 13px 0 10px;
+  color: #F4F6F8;
+  font-size: clamp(30px, 5vw, 62px);
+  font-weight: 850;
+  line-height: .98;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.hero-intro-copy p {
+  max-width: 600px;
+  margin: 0;
+  color: #9BAAB8;
+  font-size: clamp(12px, 1.2vw, 15px);
+  line-height: 1.75;
+}
+.eyebrow, .section-kicker { color: #B7C3CE; }
+.eyebrow-dot { background: #E6EDF3; box-shadow: 0 0 12px rgb(226 237 247 / 70%); }
+.chrome-cta {
+  flex: 0 0 auto;
+  color: #080B0F;
+  background: linear-gradient(180deg, #F7F9FB 0%, #C8D0D8 48%, #EEF1F4 100%);
+  border: 1px solid #F7F9FB;
+  border-radius: 7px;
+  box-shadow: 0 7px 26px rgb(191 211 229 / 13%);
+}
+.chrome-cta:hover { filter: brightness(1.06); }
+.hero-caption { color: #718091; }
+
+/* Navigation and footer use the same deep blue-black surface as the checkout. */
+.chrome-header {
+  background: rgb(7 13 20 / 90%);
+  border-bottom: 0;
+  backdrop-filter: blur(18px);
+}
+.nav-link { color: #9AA9B7; }
+.nav-link:hover { color: #F4F7FA; }
+.account-link, .cart-button {
+  background: linear-gradient(145deg, #142333, #0A111A);
+  border-color: #34485B;
+  color: #EDF2F6;
+}
+.account-link:hover, .cart-button:hover {
+  background: #1A2B3C;
+  border-color: #AABAC9;
+}
+.header-rule {
+  background: linear-gradient(90deg, transparent, #516477 18%, #263746 50%, #516477 82%, transparent);
+}
+.chrome-footer { border-top-color: #263746; }
+.footer-bottom { border-top-color: #263746; }
+.footer-link-group a { color: #AAB7C3; }
+.footer-link-group a:hover { color: #FFFFFF; }
+
+/* Product catalogue: layered navy panels, cool borders and silver prices. */
+.section-heading-row h2 { color: #F1F4F7; }
+.category-filter {
+  border-color: #2A3B4B;
+  background: #0D1722;
+  border-radius: 8px;
+}
+.category-filter nz-categories-dropdown, .category-filter select { color: #E5EBF0; }
+.category-filter label { color: #8799A9; }
+.product-grid { gap: 20px; }
+.chrome-product-card {
+  color: #F0F4F7;
+  background: linear-gradient(145deg, #142333 0%, #0D1722 58%, #0A111A 100%);
+  border: 1px solid #2A3D4F;
+  border-radius: 9px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 18%);
+}
+.chrome-product-card:hover {
+  border-color: #8C9EAE;
+  box-shadow: 0 18px 42px rgb(0 0 0 / 32%), 0 0 22px rgb(180 204 225 / 7%);
+}
+.product-image-frame {
+  background: #080E15;
+  border-color: #263B4E;
+  border-radius: 7px;
+}
+.product-card-title-row h3 { color: #F3F6F8; }
+.product-description { color: #91A1AF; }
+.product-card-bottom { border-top-color: #2A3B4B; }
+.product-price { color: #E5EAF0; }
+.product-discover { color: #AAB8C5; }
+.catalog-message {
+  color: #AAB8C5;
+  border-color: #2A3B4B;
+  background: #0D1722;
+  border-radius: 9px;
+}
+.catalog-message a { color: #F2F5F7; }
+
+/* Product detail page, including native variant selectors and action buttons. */
+[data-product-actions] {
+  background: linear-gradient(145deg, rgb(17 30 43 / 96%), rgb(10 17 26 / 98%)) !important;
+  border: 1px solid #2B4053;
+  border-radius: 12px !important;
+  box-shadow: 0 18px 50px rgb(0 0 0 / 22%);
+}
+[data-product-actions] select,
+[data-product-actions] label[data-variant-id] {
+  background-color: #101D2A;
+  border-color: #34495D;
+  color: #EAF0F5;
+}
+[data-product-actions] [data-buy-now] {
+  color: #080B0F;
+  background: linear-gradient(180deg, #F5F7F9, #BFC9D3 55%, #E8EDF1);
+  border: 1px solid #F5F7F9;
+  border-radius: 8px;
+}
+[data-product-actions] [data-add-to-cart] {
+  color: #EAF0F5;
+  background: #142333;
+  border: 1px solid #3A5064;
+  border-radius: 8px;
+}
+[data-product-actions] [data-add-to-cart]:hover { background: #1B3043; }
+
+/* Novinzo hosted checkout/account component parts. These selectors intentionally
+   target documented data-nz-part hooks, not private internal markup. */
+nz-checkout-form [data-nz-part="card"],
+nz-login-form [data-nz-part="card"],
+nz-orders-list [data-nz-part="card"],
+nz-order-detail [data-nz-part="card"],
+nz-subscriptions [data-nz-part="card"],
+nz-subscription-detail [data-nz-part="card"] {
+  background: linear-gradient(145deg, #102031, #0B1621) !important;
+  border: 1px solid #2B4053 !important;
+  box-shadow: 0 18px 48px rgb(0 0 0 / 22%) !important;
+}
+nz-checkout-form [data-nz-part="heading"],
+nz-login-form [data-nz-part="heading"],
+nz-orders-list [data-nz-part="heading"],
+nz-order-detail [data-nz-part="heading"] {
+  color: #F0F4F7 !important;
+}
+nz-checkout-form [data-nz-part="field"],
+nz-login-form [data-nz-part="field"],
+nz-orders-list [data-nz-part="field"],
+nz-order-detail [data-nz-part="field"] {
+  color: #EDF2F6 !important;
+  background: #101E2B !important;
+  border: 1px solid #34495D !important;
+}
+nz-checkout-form [data-nz-part="tile"] {
+  color: #EAF0F5 !important;
+  background: #101E2B !important;
+  border: 1px solid #34495D !important;
+}
+nz-checkout-form [data-nz-part="tile"][aria-checked="true"],
+nz-checkout-form [data-nz-part="tile"][aria-selected="true"] {
+  border-color: #D9E0E7 !important;
+  box-shadow: 0 0 0 1px rgb(217 224 231 / 30%) !important;
+}
+nz-checkout-form [data-nz-part="tabs"] {
+  background: #0A141E !important;
+  border: 1px solid #2B4053 !important;
+}
+nz-checkout-form [data-nz-part="tabs"] [role="tab"] {
+  color: #AEBBC7 !important;
+}
+nz-checkout-form [data-nz-part="tabs"] [role="tab"][aria-selected="true"] {
+  color: #F7F9FB !important;
+  background: #1B2B3B !important;
+}
+nz-checkout-form [data-nz-part="button"],
+nz-login-form [data-nz-part="button"],
+nz-orders-list [data-nz-part="button"],
+nz-order-detail [data-nz-part="button"] {
+  border-radius: 8px !important;
+  font-weight: 750 !important;
+}
+nz-checkout-form [data-nz-part="button"][data-variant="primary"],
+nz-login-form [data-nz-part="button"][data-variant="primary"] {
+  color: #080B0F !important;
+  background: linear-gradient(180deg, #F5F7F9, #C1CBD4 52%, #E9EDF1) !important;
+  border: 1px solid #F5F7F9 !important;
+  box-shadow: 0 8px 26px rgb(193 211 228 / 13%) !important;
+}
+nz-checkout-form [data-nz-part="button"][data-variant="secondary"],
+nz-login-form [data-nz-part="button"][data-variant="secondary"] {
+  color: #EAF0F5 !important;
+  background: #142333 !important;
+  border: 1px solid #3A5064 !important;
+}
+nz-checkout-form [data-nz-part="button"]:hover,
+nz-login-form [data-nz-part="button"]:hover {
+  filter: brightness(1.08);
+}
+nz-checkout-form a,
+nz-login-form a,
+nz-orders-list a,
+nz-order-detail a { color: #D5E0EA !important; }
+nz-checkout-form [data-nz-part="card"] *,
+nz-login-form [data-nz-part="card"] *,
+nz-orders-list [data-nz-part="card"] *,
+nz-order-detail [data-nz-part="card"] * {
+  scrollbar-color: #526579 #0B1621;
+}
+
+/* Cart drawer uses Novinzo's native drawer and stays fully functional. */
+nz-cart-drawer [data-nz-part="card"] {
+  background: #0D1722 !important;
+  border-color: #2B4053 !important;
+}
+nz-cart-drawer [data-nz-part="heading"] { color: #F1F5F8 !important; }
+nz-cart-drawer [data-nz-part="field"] {
+  background: #101E2B !important;
+  color: #EAF0F5 !important;
+  border-color: #34495D !important;
+}
+nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
+
+/* Keyboard focus stays visible against dark panels. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #D9E0E7;
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .platform-page-container { width: min(100% - 22px, 1440px); gap: 28px; }
+  .platform-page-main { padding-block: 4px; }
+  .hero-intro { align-items: start; flex-direction: column; gap: 18px; }
+  .hero-intro-copy h1 { font-size: clamp(28px, 8vw, 42px); }
+  .hero-image-wrap { border-radius: 5px; }
+  .hero-image { min-height: 190px; object-fit: cover; }
+}
+@media (max-width: 480px) {
+  .hero-image { min-height: 150px; }
+  .chrome-cta { padding: 11px 14px; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .desktop-nav { gap: 10px; }
+  .desktop-nav .nav-link { font-size: 7px; }
+}

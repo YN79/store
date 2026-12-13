@@ -1,6 +1,6 @@
 {
-  "name": "LUST SHOP — Chrome Edition",
-  "description": "A cinematic monochrome digital marketplace with metallic chrome styling.",
+  "name": "LUST SHOP — Chrome Noir Edition",
+  "description": "A cinematic black-chrome digital marketplace with a deep navy interface and matching Novinzo checkout.",
   "author": "LUST SHOP",
   "tags": [
     "luxury",
@@ -18,14 +18,14 @@
       "id": "accent_color",
       "type": "color",
       "label": "Accent colour",
-      "default": "#D6D6D6"
+      "default": "#D9E0E7"
     },
     {
       "id": "hero_heading",
       "type": "text",
       "label": "Heading",
       "group": "Home page",
-      "default": "DIGITAL GOODS. NO COMPROMISE."
+      "default": "YOUR PREMIUM DIGITAL MARKETPLACE."
     },
     {
       "id": "hero_text",

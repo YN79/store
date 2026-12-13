@@ -18,15 +18,17 @@
       fetchpriority="high"
     >
     <div class="hero-image-shade"></div>
-    <div class="hero-overlay-copy">
+    <div class="hero-index" aria-hidden="true">L / 001</div>
+  </div>
+  <div class="hero-intro">
+    <div class="hero-intro-copy">
       <span class="eyebrow"><span class="eyebrow-dot"></span> THE DIGITAL DESTINATION</span>
-      <h1>{{ settings.hero_heading | default: 'DIGITAL GOODS. NO COMPROMISE.' }}</h1>
+      <h1>{{ settings.hero_heading | default: 'YOUR PREMIUM DIGITAL MARKETPLACE.' }}</h1>
       {% if settings.hero_text != blank %}
         <p>{{ settings.hero_text }}</p>
       {% endif %}
-      <a href="#shop" class="chrome-cta">EXPLORE THE SHOP <span aria-hidden="true">↘</span></a>
     </div>
-    <div class="hero-index" aria-hidden="true">L / 001</div>
+    <a href="#shop" class="chrome-cta">EXPLORE THE SHOP <span aria-hidden="true">↘</span></a>
   </div>
   <div class="hero-caption">
     <span>CURATED DIGITAL PRODUCTS</span>
