@@ -42,13 +42,11 @@
       <span class="section-kicker">THE COLLECTION</span>
       <h2>Explore the shop <span aria-hidden="true">↘</span></h2>
     </div>
-    {% if settings.show_category_filter %}
-      <form method="get" action="/" class="category-filter">
-        <label for="category">FILTER</label>
-        {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
-        <noscript><button type="submit" class="filter-apply">Apply</button></noscript>
-      </form>
-    {% endif %}
+    <form method="get" action="/" class="category-filter" aria-label="Filter products by category">
+      <label for="category">FILTER</label>
+      {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
+      <noscript><button type="submit" class="filter-apply">Apply</button></noscript>
+    </form>
   </div>
 
   {% if settings.show_customer_count and store.customerCount > 50 %}
