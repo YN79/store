@@ -828,3 +828,101 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
     white-space: nowrap;
   }
 }
+
+
+/* LUST SHOP — visible Discord support entry point on every storefront page */
+.discord-floating-support {
+  position: fixed !important;
+  right: max(18px, env(safe-area-inset-right)) !important;
+  bottom: max(18px, env(safe-area-inset-bottom)) !important;
+  z-index: 2147483000 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-height: 48px !important;
+  padding: 0 17px !important;
+  border: 1px solid #8799AA !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, #263B50, #0B1724 75%) !important;
+  color: #F7FAFC !important;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 55%), 0 0 0 1px rgb(255 255 255 / 5%) !important;
+  text-decoration: none !important;
+  font: 800 10px/1 Inter, sans-serif !important;
+  letter-spacing: .12em !important;
+  white-space: nowrap !important;
+}
+.discord-floating-support:hover { background: #29445D !important; border-color: #E5EDF4 !important; }
+.discord-floating-icon {
+  display: grid !important;
+  place-items: center !important;
+  width: 25px !important;
+  height: 25px !important;
+  border-radius: 50% !important;
+  background: #E7EDF3 !important;
+  color: #101923 !important;
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0 !important;
+}
+@media (max-width: 640px) {
+  .discord-floating-support {
+    right: 12px !important;
+    bottom: max(12px, env(safe-area-inset-bottom)) !important;
+    min-height: 44px !important;
+    padding: 0 13px !important;
+    font-size: 9px !important;
+  }
+}
+
+/* Make the category selector reliably visible and usable on desktop browsers. */
+.category-filter {
+  display: flex !important;
+  flex: 0 1 420px !important;
+  width: min(420px, 100%) !important;
+  min-width: 0 !important;
+  min-height: 48px !important;
+  overflow: visible !important;
+  isolation: isolate;
+}
+.category-filter nz-categories-dropdown {
+  display: block !important;
+  position: relative !important;
+  flex: 1 1 260px !important;
+  width: 100% !important;
+  min-width: 190px !important;
+  max-width: none !important;
+  overflow: visible !important;
+}
+.category-filter nz-categories-dropdown select,
+.category-filter nz-categories-dropdown button,
+.category-filter nz-categories-dropdown [role="combobox"],
+.category-filter > select,
+.category-filter select {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  min-width: 190px !important;
+  min-height: 42px !important;
+  padding: 9px 36px 9px 12px !important;
+  border: 1px solid #536A80 !important;
+  border-radius: 7px !important;
+  background-color: #111E2B !important;
+  color: #F4F7FA !important;
+  font-size: 13px !important;
+  line-height: 1.3 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  appearance: auto !important;
+  -webkit-appearance: menulist !important;
+  color-scheme: dark;
+}
+.category-filter option {
+  background-color: #111E2B !important;
+  color: #F4F7FA !important;
+}
+@media (min-width: 761px) {
+  .section-heading-row { align-items: end !important; }
+  .category-filter { margin-left: auto !important; }
+}
