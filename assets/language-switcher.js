@@ -10,7 +10,7 @@
       discord_button:"DISCORD SUPPORT",payment_title:"Want to pay with BLIK or PayPal?",
       payment_text:"Open a ticket in our Discord server and our team will help you complete your order there.",
       payment_button:"OPEN A DISCORD TICKET ↗",product_discover:"DISCOVER",view_product:"VIEW PRODUCT",
-      starting_from:"Starting from",description:"Description",buy_now:"Buy Now",add_cart:"Add to Cart",
+      starting_from:"Starting from",description:"Description",buy_now:"Buy Now",add_cart:"Add to Cart",variants:"Variants",unavailable_combination:"Not available in this combination",orders_heading:"My Orders",order_detail_heading:"Order details",login_heading:"Sign in to your account",not_found:"Page not found",not_found_message:"This page does not exist.",checkout_cancelled:"Checkout cancelled",no_charges:"No charges were made.",try_again:"Try again",
       no_products:"No products are available in this collection yet.",all_categories:"All categories"
     },
     pl: {
@@ -23,7 +23,7 @@
       discord_button:"WSPARCIE DISCORD",payment_title:"Chcesz zapłacić przez BLIK lub PayPal?",
       payment_text:"Otwórz zgłoszenie na naszym serwerze Discord, a nasz zespół pomoże Ci dokończyć zamówienie.",
       payment_button:"OTWÓRZ ZGŁOSZENIE NA DISCORDZIE ↗",product_discover:"ZOBACZ",view_product:"ZOBACZ PRODUKT",
-      starting_from:"Cena od",description:"Opis",buy_now:"Kup teraz",add_cart:"Dodaj do koszyka",
+      starting_from:"Cena od",description:"Opis",buy_now:"Kup teraz",add_cart:"Dodaj do koszyka",variants:"Warianty",unavailable_combination:"Ta kombinacja jest niedostępna",orders_heading:"Moje zamówienia",order_detail_heading:"Szczegóły zamówienia",login_heading:"Zaloguj się na swoje konto",not_found:"Nie znaleziono strony",not_found_message:"Ta strona nie istnieje.",checkout_cancelled:"Anulowano zamówienie",no_charges:"Nie pobrano żadnej opłaty.",try_again:"Spróbuj ponownie",
       no_products:"W tej kolekcji nie ma jeszcze produktów.",all_categories:"Wszystkie kategorie"
     }
   };
@@ -35,6 +35,9 @@
       const key = el.dataset.i18n;
       if (translations[chosen][key]) el.textContent = translations[chosen][key];
     });
+    document.querySelectorAll("[data-i18n-error-title]").forEach(el => { const key=el.dataset.i18nErrorTitle; el.setAttribute("error-title", translations[chosen][key] || el.getAttribute("error-title")); });
+    document.querySelectorAll("[data-i18n-error-message]").forEach(el => { const key=el.dataset.i18nErrorMessage; el.setAttribute("message", translations[chosen][key] || el.getAttribute("message")); });
+    document.querySelectorAll("[data-i18n-error-action]").forEach(el => { const key=el.dataset.i18nErrorAction; el.setAttribute("action-label", translations[chosen][key] || el.getAttribute("action-label")); });
     document.querySelectorAll("[data-language]").forEach(btn => {
       const active = btn.dataset.language === chosen;
       btn.setAttribute("aria-pressed", active ? "true" : "false");
