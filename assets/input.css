@@ -1054,3 +1054,91 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
   text-decoration: none;
 }
 .lust-payment-help a:hover { background: #29445D; border-color: #E5EDF4; }
+
+
+/* LUST SHOP — mobile header and category filter corrections */
+@media (max-width: 640px) {
+  .chrome-header { padding: 10px 4px 0 !important; }
+  .chrome-header-inner {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto !important;
+    grid-template-areas:
+      "brand actions"
+      "nav nav" !important;
+    align-items: center !important;
+    column-gap: 10px !important;
+    row-gap: 10px !important;
+    min-height: 0 !important;
+    padding: 0 8px 10px !important;
+  }
+  .brand-lockup { grid-area: brand !important; min-width: 0 !important; gap: 7px !important; }
+  .brand-avatar, .brand-monogram { width: 30px !important; height: 30px !important; }
+  .brand-wordmark { font-size: 13px !important; gap: 4px !important; letter-spacing: .08em !important; }
+  .brand-wordmark small { font-size: 7px !important; }
+  .header-actions { grid-area: actions !important; justify-self: end !important; gap: 6px !important; }
+  .account-link, .cart-button { width: 34px !important; height: 34px !important; }
+  .desktop-nav {
+    grid-area: nav !important;
+    display: flex !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    flex-wrap: nowrap !important;
+    gap: 5px !important;
+    overflow: visible !important;
+  }
+  .desktop-nav .nav-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    font-size: clamp(7px, 2vw, 9px) !important;
+    line-height: 1.2 !important;
+    letter-spacing: .035em !important;
+    white-space: nowrap !important;
+  }
+  .header-rule { margin-top: 0 !important; }
+  .section-heading-row {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 12px !important;
+  }
+  .section-heading-row > div { min-width: 0 !important; }
+  .section-heading-row > .category-filter {
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    min-height: 36px !important;
+    height: 36px !important;
+    padding: 3px 7px !important;
+    gap: 7px !important;
+    margin: 0 !important;
+    overflow: visible !important;
+  }
+  .section-heading-row > .category-filter > label { font-size: 7px !important; }
+  .section-heading-row > .category-filter nz-categories-dropdown {
+    flex: 0 1 175px !important;
+    width: 175px !important;
+    min-width: 0 !important;
+    max-width: 175px !important;
+  }
+  .section-heading-row > .category-filter nz-categories-dropdown select,
+  .section-heading-row > .category-filter nz-categories-dropdown button,
+  .section-heading-row > .category-filter nz-categories-dropdown [role="combobox"],
+  .section-heading-row > .category-filter > select,
+  .section-heading-row > .category-filter select {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 175px !important;
+    min-height: 28px !important;
+    height: 28px !important;
+    padding: 3px 22px 3px 8px !important;
+    font-size: 10px !important;
+  }
+}
