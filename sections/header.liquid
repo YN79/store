@@ -10,13 +10,18 @@
     </a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
-      <a href="/" class="nav-link">Home</a>
-      <a href="/#shop" class="nav-link">Shop</a>
-      <a href="/orders" class="nav-link">My Orders</a>
-      <a href="https://discord.gg/HYepxSmhKY" class="nav-link" target="_blank" rel="noopener noreferrer">Discord Support</a>
+      <a href="/" class="nav-link" data-i18n="nav_home">Home</a>
+      <a href="/#shop" class="nav-link" data-i18n="nav_shop">Shop</a>
+      <a href="/orders" class="nav-link" data-i18n="nav_orders">My Orders</a>
+      <a href="https://discord.gg/HYepxSmhKY" class="nav-link" target="_blank" rel="noopener noreferrer" data-i18n="nav_discord">Discord Support</a>
     </nav>
 
     <div class="header-actions">
+      <div class="language-switch" role="group" aria-label="Choose language">
+        <button type="button" class="language-option" data-language="en" aria-pressed="true">🇬🇧 EN</button>
+        <span aria-hidden="true">|</span>
+        <button type="button" class="language-option" data-language="pl" aria-pressed="false">🇵🇱 PL</button>
+      </div>
       <a href="/orders" class="account-link" aria-label="My account">
         <img src="{{ 'user.svg' | asset_url }}" alt="" width="17" height="17">
       </a>
