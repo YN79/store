@@ -22,28 +22,28 @@
   </div>
   <div class="hero-intro">
     <div class="hero-intro-copy">
-      <span class="eyebrow"><span class="eyebrow-dot"></span> THE DIGITAL DESTINATION</span>
+      <span class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="hero_eyebrow">THE DIGITAL DESTINATION</span></span>
       <h1>{{ settings.hero_heading | default: 'YOUR PREMIUM DIGITAL MARKETPLACE.' }}</h1>
       {% if settings.hero_text != blank %}
         <p>{{ settings.hero_text }}</p>
       {% endif %}
     </div>
-    <a href="#shop" class="chrome-cta">EXPLORE THE SHOP <span aria-hidden="true">↘</span></a>
+    <a href="#shop" class="chrome-cta"><span data-i18n="explore">EXPLORE THE SHOP</span> <span aria-hidden="true">↘</span></a>
   </div>
   <div class="hero-caption">
-    <span>CURATED DIGITAL PRODUCTS</span>
-    <span>EST. LUST SHOP</span>
+    <span><span data-i18n="curated">CURATED DIGITAL PRODUCTS</span></span>
+    <span><span data-i18n="established">EST. LUST SHOP</span></span>
   </div>
 </section>
 
 <section id="shop" class="shop-section">
   <div class="section-heading-row">
     <div>
-      <span class="section-kicker">THE COLLECTION</span>
-      <h2>Explore the shop <span aria-hidden="true">↘</span></h2>
+      <span class="section-kicker"><span data-i18n="collection">THE COLLECTION</span></span>
+      <h2><span data-i18n="explore_shop">Explore the shop</span> <span aria-hidden="true">↘</span></h2>
     </div>
     <form method="get" action="/" class="category-filter" aria-label="Filter products by category">
-      <label for="category">FILTER</label>
+      <label for="category" data-i18n="filter">FILTER</label>
       {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
       <noscript><button type="submit" class="filter-apply">Apply</button></noscript>
     </form>
