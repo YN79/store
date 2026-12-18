@@ -2,30 +2,30 @@
   <div class="footer-main">
     <div class="footer-brand">
       <a href="/" class="brand-wordmark footer-wordmark"><span>LUST</span><small>SHOP</small></a>
-      <p>Premium digital goods. A sharper way to shop.</p>
+      <p><span data-i18n="footer_tagline">Premium digital goods. A sharper way to shop.</span></p>
     </div>
     <div class="footer-links">
       <div class="footer-link-group">
-        <h2>SUPPORT</h2>
-        <a href="https://discord.gg/HYepxSmhKY" class="discord-footer-link" target="_blank" rel="noopener noreferrer">Join our Discord</a>
-        {% if store.supportEmail %}<a href="mailto:{{ store.supportEmail }}">Email support</a>{% endif %}
+        <h2 data-i18n="support">SUPPORT</h2>
+        <a href="https://discord.gg/HYepxSmhKY" class="discord-footer-link" target="_blank" rel="noopener noreferrer" data-i18n="join_discord">Join our Discord</a>
+        {% if store.supportEmail %}<a href="mailto:{{ store.supportEmail }}" data-i18n="email_support">Email support</a>{% endif %}
       </div>
       {% if store.termsOfService != blank or store.refundPolicy != blank or store.privacyPolicy != blank %}
         <div class="footer-link-group">
-          <h2>INFORMATION</h2>
-          {% if store.termsOfService != blank %}<a href="/terms">Terms of Service</a>{% endif %}
-          {% if store.refundPolicy != blank %}<a href="/refund">Refund Policy</a>{% endif %}
-          {% if store.privacyPolicy != blank %}<a href="/privacy">Privacy Policy</a>{% endif %}
+          <h2 data-i18n="information">INFORMATION</h2>
+          {% if store.termsOfService != blank %}<a href="/terms" data-i18n="terms">Terms of Service</a>{% endif %}
+          {% if store.refundPolicy != blank %}<a href="/refund" data-i18n="refund">Refund Policy</a>{% endif %}
+          {% if store.privacyPolicy != blank %}<a href="/privacy" data-i18n="privacy">Privacy Policy</a>{% endif %}
         </div>
       {% endif %}
       <div class="footer-link-group">
-        <h2>ACCOUNT</h2>
-        <a href="/orders">My orders</a>
+        <h2 data-i18n="account">ACCOUNT</h2>
+        <a href="/orders" data-i18n="nav_orders">My orders</a>
       </div>
     </div>
   </div>
   <div class="footer-bottom">
     <span>&copy; {{ 'now' | date: '%Y' }} {{ store.name }}. All rights reserved.</span>
-    <span class="footer-signature">BUILT DIFFERENT.</span>
+    <span class="footer-signature"><span data-i18n="signature">BUILT DIFFERENT.</span></span>
   </div>
 </footer>
