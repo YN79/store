@@ -23,9 +23,9 @@
   <div class="hero-intro">
     <div class="hero-intro-copy">
       <span class="eyebrow"><span class="eyebrow-dot"></span> <span data-i18n="hero_eyebrow">THE DIGITAL DESTINATION</span></span>
-      <h1>{{ settings.hero_heading | default: 'YOUR PREMIUM DIGITAL MARKETPLACE.' }}</h1>
+      <h1 data-i18n="hero_heading">{{ settings.hero_heading | default: 'YOUR PREMIUM DIGITAL MARKETPLACE.' }}</h1>
       {% if settings.hero_text != blank %}
-        <p>{{ settings.hero_text }}</p>
+        <p data-i18n="hero_text">{{ settings.hero_text }}</p>
       {% endif %}
     </div>
     <a href="#shop" class="chrome-cta"><span data-i18n="explore">EXPLORE THE SHOP</span> <span aria-hidden="true">↘</span></a>
