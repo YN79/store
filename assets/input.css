@@ -972,3 +972,85 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
     font-size: 11px !important;
   }
 }
+
+
+/* LUST SHOP — genuinely compact category filter on desktop */
+@media (min-width: 761px) {
+  .section-heading-row > .category-filter {
+    box-sizing: border-box !important;
+    flex: 0 0 224px !important;
+    width: 224px !important;
+    min-width: 224px !important;
+    max-width: 224px !important;
+    min-height: 38px !important;
+    height: 38px !important;
+    padding: 3px 7px !important;
+    gap: 7px !important;
+    margin-left: auto !important;
+    overflow: visible !important;
+  }
+  .section-heading-row > .category-filter > label {
+    flex: 0 0 auto !important;
+    font-size: 7px !important;
+    letter-spacing: .1em !important;
+    white-space: nowrap !important;
+  }
+  .section-heading-row > .category-filter nz-categories-dropdown {
+    display: block !important;
+    flex: 0 0 142px !important;
+    width: 142px !important;
+    min-width: 142px !important;
+    max-width: 142px !important;
+  }
+  .section-heading-row > .category-filter nz-categories-dropdown select,
+  .section-heading-row > .category-filter nz-categories-dropdown button,
+  .section-heading-row > .category-filter nz-categories-dropdown [role="combobox"],
+  .section-heading-row > .category-filter > select,
+  .section-heading-row > .category-filter select {
+    box-sizing: border-box !important;
+    width: 142px !important;
+    min-width: 142px !important;
+    max-width: 142px !important;
+    min-height: 29px !important;
+    height: 29px !important;
+    padding: 3px 20px 3px 7px !important;
+    font-size: 10px !important;
+  }
+}
+
+/* Checkout notice for BLIK / PayPal orders handled through Discord tickets. */
+.lust-payment-help {
+  box-sizing: border-box;
+  width: min(100%, 760px);
+  margin: 0 auto 22px;
+  padding: 16px 18px;
+  border: 1px solid #405469;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #142333, #0B131D);
+  color: #E8EDF2;
+  text-align: center;
+}
+.lust-payment-help p {
+  margin: 0;
+  color: #D7E0E8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.lust-payment-help p strong { color: #FFFFFF; }
+.lust-payment-help a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid #8499AD;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #263B50, #0D1722);
+  color: #FFFFFF;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-decoration: none;
+}
+.lust-payment-help a:hover { background: #29445D; border-color: #E5EDF4; }
