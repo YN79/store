@@ -1,5 +1,6 @@
 {% layout 'novinzo' %}
 
+<h1 class="page-title" data-i18n="orders_heading">My Orders</h1>
 <nz-orders-list
   store-name="{{ store.name }}"
   store-logo-url="{% if store.logoImageUrl %}{{ store.logoImageUrl | image_url: width: 64 }}{% endif %}"
