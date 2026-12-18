@@ -718,3 +718,113 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
   .desktop-nav { gap: 10px; }
   .desktop-nav .nav-link { font-size: 7px; }
 }
+
+
+/* LUST SHOP — category filter visibility + Discord support links */
+.category-filter {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  width: fit-content;
+  min-width: min(320px, 100%);
+  max-width: 100%;
+  position: relative;
+  z-index: 5;
+}
+.category-filter nz-categories-dropdown {
+  display: block !important;
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+.category-filter nz-categories-dropdown select,
+.category-filter > select,
+.category-filter select {
+  display: block;
+  width: 100%;
+  min-width: 150px;
+  min-height: 40px;
+  padding: 8px 30px 8px 10px;
+  color: #E8EDF2;
+  background-color: #111E2B;
+  border: 1px solid #405469;
+  border-radius: 6px;
+  font: inherit;
+  color-scheme: dark;
+}
+.category-filter option {
+  color: #E8EDF2;
+  background: #0B131D;
+}
+.discord-support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 14px;
+  border: 1px solid #63788D;
+  border-radius: 7px;
+  color: #F2F5F8;
+  background: linear-gradient(145deg, #1B2B3B, #0D1722);
+  text-decoration: none;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: border-color .2s, background .2s, transform .2s;
+}
+.discord-support-link:hover {
+  border-color: #D9E0E7;
+  background: #20364A;
+  transform: translateY(-1px);
+}
+.discord-footer-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  padding: 9px 12px;
+  border: 1px solid #405469;
+  border-radius: 7px;
+  color: #F2F5F8 !important;
+  background: linear-gradient(145deg, #1B2B3B, #0D1722);
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+.discord-footer-link:hover {
+  border-color: #D9E0E7;
+  background: #20364A;
+}
+@media (min-width: 641px) {
+  .section-heading-row {
+    align-items: end;
+    flex-direction: row;
+  }
+  .category-filter {
+    display: flex !important;
+    flex: 0 1 390px;
+    min-width: 290px;
+    margin-left: auto;
+  }
+}
+@media (max-width: 640px) {
+  .category-filter {
+    display: flex !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .category-filter nz-categories-dropdown,
+  .category-filter nz-categories-dropdown select,
+  .category-filter select {
+    min-width: 0;
+    width: 100%;
+  }
+  .desktop-nav .nav-link[href*="discord.gg"] {
+    display: inline-flex !important;
+    font-size: 7px;
+    letter-spacing: .04em;
+    white-space: nowrap;
+  }
+}
