@@ -1142,3 +1142,37 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
     font-size: 10px !important;
   }
 }
+
+
+/* LUST SHOP — persistent EN / PL language selector */
+.language-switch {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 5px !important;
+  padding: 4px 6px !important;
+  border: 1px solid #34485B !important;
+  border-radius: 999px !important;
+  background: #0D1722 !important;
+  color: #64788B !important;
+  white-space: nowrap !important;
+}
+.language-option {
+  appearance: none !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: 5px 7px !important;
+  background: transparent !important;
+  color: #AEBBC7 !important;
+  font: 700 10px/1 Inter, sans-serif !important;
+  cursor: pointer !important;
+}
+.language-option[aria-pressed="true"] {
+  background: #D9E0E7 !important;
+  color: #101923 !important;
+}
+.header-actions { flex-wrap: nowrap !important; }
+@media (max-width: 640px) {
+  .language-switch { gap: 2px !important; padding: 3px 4px !important; }
+  .language-option { padding: 5px 5px !important; font-size: 9px !important; }
+}
