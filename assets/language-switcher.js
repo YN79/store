@@ -27,6 +27,58 @@
       no_products:"W tej kolekcji nie ma jeszcze produktów.",all_categories:"Wszystkie kategorie"
     }
   };
+
+  const platformText = {
+    en: {
+      "My Orders":"My Orders","Return to Store":"Return to Store","Orders":"Orders",
+      "Subscriptions":"Subscriptions","Sign out":"Sign out","You haven't placed any orders yet":"You haven't placed any orders yet",
+      "When you place an order it will show up here.":"When you place an order it will show up here.",
+      "Continue shopping":"Continue shopping","Your cart":"Your cart","Your cart is empty":"Your cart is empty",
+      "Add something and it’ll show up here.":"Add something and it’ll show up here.",
+      "Add something and it'll show up here.":"Add something and it'll show up here."
+    },
+    pl: {
+      "My Orders":"Moje zamówienia","Return to Store":"Wróć do sklepu","Orders":"Zamówienia",
+      "Subscriptions":"Subskrypcje","Sign out":"Wyloguj się","You haven't placed any orders yet":"Nie masz jeszcze żadnych zamówień",
+      "When you place an order it will show up here.":"Złożone zamówienia pojawią się tutaj.",
+      "Continue shopping":"Kontynuuj zakupy","Your cart":"Twój koszyk","Your cart is empty":"Twój koszyk jest pusty",
+      "Add something and it’ll show up here.":"Dodaj coś do koszyka, a pojawi się tutaj.",
+      "Add something and it'll show up here.":"Dodaj coś do koszyka, a pojawi się tutaj."
+    }
+  };
+  function translatePlatformTree(root, lang) {
+    if (!root) return;
+    const map = platformText[lang];
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(node => {
+      const original = node.nodeValue.trim();
+      if (map[original]) node.nodeValue = node.nodeValue.replace(original, map[original]);
+    });
+    const elements = root.querySelectorAll ? root.querySelectorAll("*") : [];
+    elements.forEach(el => {
+      if (el.shadowRoot) translatePlatformTree(el.shadowRoot, lang);
+      ["placeholder","aria-label","title"].forEach(attr => {
+        const value = el.getAttribute(attr);
+        if (value && map[value]) el.setAttribute(attr, map[value]);
+      });
+    });
+  }
+  function translateAllPlatformContent(lang) {
+    translatePlatformTree(document, lang);
+    document.querySelectorAll("*").forEach(el => {
+      if (el.shadowRoot) translatePlatformTree(el.shadowRoot, lang);
+    });
+  }
+  let platformObserver;
+  function observePlatformContent() {
+    if (platformObserver) platformObserver.disconnect();
+    platformObserver = new MutationObserver(() => {
+      if (document.documentElement.dataset.language) translateAllPlatformContent(document.documentElement.dataset.language);
+    });
+    platformObserver.observe(document.body, {subtree:true, childList:true, characterData:true});
+  }
   function applyLanguage(lang) {
     const chosen = translations[lang] ? lang : "en";
     document.documentElement.lang = chosen;
@@ -59,6 +111,7 @@
     document.querySelectorAll(".category-filter select option").forEach(el => {
       if (el.textContent.trim() === "All categories") el.textContent = translations[chosen].all_categories;
     });
+    translateAllPlatformContent(chosen);
     try { localStorage.setItem("lustshop-language", chosen); } catch (e) {}
   }
   document.addEventListener("click", event => {
@@ -68,6 +121,7 @@
   let initial = "en";
   try { initial = localStorage.getItem("lustshop-language") || "en"; } catch (e) {}
   applyLanguage(initial);
+  observePlatformContent();
   window.addEventListener("storage", event => {
     if (event.key === "lustshop-language") applyLanguage(event.newValue || "en");
   });
