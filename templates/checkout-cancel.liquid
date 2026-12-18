@@ -10,10 +10,10 @@
 <error-page
   store-name="{{ store.name }}"
   store-logo-url="{% if store.logoImageUrl %}{{ store.logoImageUrl | image_url: width: 64 }}{% endif %}"
-  error-title="Checkout cancelled"
-  message="No charges were made."
+  error-title="Checkout cancelled" data-i18n-error-title="checkout_cancelled"
+  message="No charges were made." data-i18n-error-message="no_charges"
   tone="failed"
-  action-label="Try again"
+  action-label="Try again" data-i18n-error-action="try_again"
   action-href="/checkout"
   data-island="error-page"
   data-hydrate="eager"
