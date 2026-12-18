@@ -2,7 +2,7 @@
   const translations = {
     en: {
       nav_home:"Home",nav_shop:"Shop",nav_orders:"My Orders",nav_discord:"Discord Support",
-      hero_eyebrow:"THE DIGITAL DESTINATION",curated:"CURATED DIGITAL PRODUCTS",established:"EST. LUST SHOP",
+      hero_eyebrow:"THE DIGITAL DESTINATION",hero_heading:"YOUR PREMIUM DIGITAL MARKETPLACE.",hero_text:"Browse our full catalog.",curated:"CURATED DIGITAL PRODUCTS",established:"EST. LUST SHOP",
       explore:"EXPLORE THE SHOP",collection:"THE COLLECTION",explore_shop:"Explore the shop",filter:"FILTER",
       footer_tagline:"Premium digital goods. A sharper way to shop.",support:"SUPPORT",join_discord:"Join our Discord",
       email_support:"Email support",information:"INFORMATION",terms:"Terms of Service",refund:"Refund Policy",
@@ -15,7 +15,7 @@
     },
     pl: {
       nav_home:"Strona główna",nav_shop:"Sklep",nav_orders:"Moje zamówienia",nav_discord:"Wsparcie Discord",
-      hero_eyebrow:"CYFROWE CENTRUM ZAKUPÓW",curated:"STARANNIE WYBRANE PRODUKTY CYFROWE",established:"OD LUST SHOP",
+      hero_eyebrow:"CYFROWE CENTRUM ZAKUPÓW",hero_heading:"TWÓJ SKLEP Z PRODUKTAMI CYFROWYMI.",hero_text:"Przeglądaj nasz katalog.",curated:"STARANNIE WYBRANE PRODUKTY CYFROWE",established:"OD LUST SHOP",
       explore:"ODKRYJ SKLEP",collection:"NASZA KOLEKCJA",explore_shop:"Odkryj sklep",filter:"KATEGORIA",
       footer_tagline:"Najlepsze produkty cyfrowe. Nowy wymiar zakupów.",support:"WSPARCIE",join_discord:"Dołącz do Discorda",
       email_support:"Wsparcie e-mail",information:"INFORMACJE",terms:"Regulamin",refund:"Polityka zwrotów",
