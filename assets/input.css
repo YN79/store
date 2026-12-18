@@ -926,3 +926,49 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
   .section-heading-row { align-items: end !important; }
   .category-filter { margin-left: auto !important; }
 }
+
+
+/* LUST SHOP — compact desktop category picker */
+@media (min-width: 761px) {
+  .section-heading-row .category-filter {
+    box-sizing: border-box !important;
+    display: inline-flex !important;
+    flex: 0 0 270px !important;
+    width: 270px !important;
+    min-width: 270px !important;
+    max-width: 270px !important;
+    min-height: 42px !important;
+    padding: 5px 8px !important;
+    gap: 8px !important;
+    justify-content: flex-start !important;
+    border: 1px solid #263B4E !important;
+    border-radius: 7px !important;
+    background: #0D1722 !important;
+  }
+  .section-heading-row .category-filter > label {
+    flex: 0 0 auto !important;
+    width: auto !important;
+    margin: 0 !important;
+    font-size: 8px !important;
+    letter-spacing: .12em !important;
+    white-space: nowrap !important;
+  }
+  .section-heading-row .category-filter nz-categories-dropdown {
+    flex: 0 0 180px !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+  }
+  .section-heading-row .category-filter nz-categories-dropdown select,
+  .section-heading-row .category-filter nz-categories-dropdown button,
+  .section-heading-row .category-filter nz-categories-dropdown [role="combobox"],
+  .section-heading-row .category-filter select {
+    box-sizing: border-box !important;
+    width: 180px !important;
+    min-width: 180px !important;
+    max-width: 180px !important;
+    min-height: 32px !important;
+    padding: 5px 26px 5px 9px !important;
+    font-size: 11px !important;
+  }
+}
