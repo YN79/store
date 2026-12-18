@@ -7,8 +7,8 @@
 <error-page
   store-name="{{ store.name }}"
   store-logo-url="{% if store.logoImageUrl %}{{ store.logoImageUrl | image_url: width: 64 }}{% endif %}"
-  error-title="Page not found"
-  message="{{ store.name }} has no page at this address."
+  error-title="Page not found" data-i18n-error-title="not_found"
+  message="{{ store.name }} has no page at this address." data-i18n-error-message="not_found_message"
   error-code="Error 404"
   data-island="error-page"
   data-hydrate="eager"
