@@ -5,12 +5,11 @@
       <p>Premium digital goods. A sharper way to shop.</p>
     </div>
     <div class="footer-links">
-      {% if store.supportEmail %}
-        <div class="footer-link-group">
-          <h2>SUPPORT</h2>
-          <a href="mailto:{{ store.supportEmail }}">Contact us</a>
-        </div>
-      {% endif %}
+      <div class="footer-link-group">
+        <h2>SUPPORT</h2>
+        <a href="https://discord.gg/HYepxSmhKY" class="discord-footer-link" target="_blank" rel="noopener noreferrer">Join our Discord</a>
+        {% if store.supportEmail %}<a href="mailto:{{ store.supportEmail }}">Email support</a>{% endif %}
+      </div>
       {% if store.termsOfService != blank or store.refundPolicy != blank or store.privacyPolicy != blank %}
         <div class="footer-link-group">
           <h2>INFORMATION</h2>
