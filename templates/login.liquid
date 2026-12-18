@@ -4,6 +4,7 @@
   A policy page exists only once the store has written that policy (blank counts as
   unwritten), so the sign-in card links just the ones it has; the others answer 404.
 {%- endcomment %}
+<h1 class="page-title" data-i18n="login_heading">Sign in to your account</h1>
 <nz-login-form
   store-name="{{ store.name }}"
   store-logo-url="{% if store.logoImageUrl %}{{ store.logoImageUrl | image_url: width: 64 }}{% endif %}"
