@@ -1420,3 +1420,33 @@ nz-cart-drawer [data-nz-part="button"] { border-radius: 8px !important; }
   .product-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; gap: 10px !important; }
   .product-image-frame { aspect-ratio: 16 / 10 !important; }
 }
+
+
+/* LUST SHOP — restore the full banner artwork; never crop the logo */
+.hero-image-wrap {
+  height: auto !important;
+  min-height: 0 !important;
+  aspect-ratio: 2048 / 682 !important;
+  overflow: hidden !important;
+}
+.hero-image {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+@media (max-width: 760px) {
+  .hero-image-wrap {
+    height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: 2048 / 682 !important;
+  }
+  .hero-image {
+    height: 100% !important;
+    min-height: 0 !important;
+    object-fit: contain !important;
+  }
+}
