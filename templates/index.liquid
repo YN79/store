@@ -35,51 +35,102 @@
   </div>
 </section>
 
-<section id="shop" class="shop-section">
-  <div class="section-heading-row">
-    <div>
-      <span class="section-kicker"><span data-i18n="collection">THE COLLECTION</span></span>
-      <h2><span data-i18n="explore_shop">Explore the shop</span> <span aria-hidden="true">↘</span></h2>
-    </div>
-    <form method="get" action="/" class="category-filter" aria-label="Filter products by category">
-      <label for="category" data-i18n="filter">FILTER</label>
-      {% plugin_block "categories/category-dropdown@1", placeholder: "All categories", selected: selected_category_slug %}
-      <noscript><button type="submit" class="filter-apply">Apply</button></noscript>
-    </form>
-  </div>
-
-  {% if settings.show_customer_count and store.customerCount > 50 %}
-    <div class="trust-strip">
-      <span class="trust-mark">✦</span>
-      TRUSTED BY {{ store.customerCount }}+ CUSTOMERS
-    </div>
-  {% endif %}
-
-  {% if catalogUnavailable %}
-    <div id="catalog-unavailable" role="alert" class="catalog-message">
-      <p>We couldn't load the products right now.</p>
-      <a href="">Reload page</a>
-    </div>
-  {% else %}
-    {% assign visible_product_count = 0 %}
-    <ul id="product-grid" class="product-grid">
-      {% for product in products %}
-        {% assign product_hidden = false %}
-        {% if selected_category %}
-          {% unless selected_category.productIds contains product.id %}
-            {% assign product_hidden = true %}
-          {% endunless %}
-        {% endif %}
-        {% unless product_hidden %}
-          {% assign visible_product_count = visible_product_count | plus: 1 %}
-        {% endunless %}
-        <li data-category-product="{{ product.id }}" {% if product_hidden %}hidden{% endif %}>
-          {% render 'product-card', product: product, hidden: product_hidden %}
-        </li>
-      {% endfor %}
-    </ul>
-    <p id="category-empty" {% if visible_product_count > 0 %}hidden{% endif %} class="catalog-message">
-      No products are available in {% if selected_category %}{{ selected_category.name }}{% else %}this collection{% endif %} yet.
-    </p>
-  {% endif %}
+<section class="trust-bar" aria-label="Store highlights">
+  <div class="trust-item"><span class="trust-symbol" aria-hidden="true">ϟ</span><span><strong>INSTANT SUPPORT</strong><small>Via Discord tickets</small></span></div>
+  <div class="trust-item"><span class="trust-symbol" aria-hidden="true">◇</span><span><strong>SECURE CHECKOUT</strong><small>Protected payment flow</small></span></div>
+  <div class="trust-item"><span class="trust-symbol" aria-hidden="true">◉</span><span><strong>PRODUCT SUPPORT</strong><small>Here when you need us</small></span></div>
+  <div class="trust-item"><span class="trust-symbol" aria-hidden="true">✧</span><span><strong>EUROPEAN PRICING</strong><small>Prices shown in EUR</small></span></div>
 </section>
+
+<section id="shop" class="shop-layout">
+  <aside class="shop-sidebar" aria-label="Shop navigation">
+    <div class="sidebar-panel">
+      <h2><span aria-hidden="true">▦</span> CATEGORIES</h2>
+      <div class="sidebar-category-control">
+        <span class="sidebar-label">BROWSE CATEGORIES</span>
+        <form method="get" action="/" class="sidebar-category-form" aria-label="Filter products by category">
+          {% plugin_block "categories/category-dropdown@1", placeholder: "All products", selected: selected_category_slug %}
+          <noscript><button type="submit" class="filter-apply">Apply filter</button></noscript>
+        </form>
+      </div>
+      <a class="sidebar-row" href="/#shop"><span aria-hidden="true">▦</span> All products <span class="sidebar-chevron">↗</span></a>
+    </div>
+    <div class="sidebar-panel account-panel">
+      <h2><span aria-hidden="true">◉</span> YOUR ACCOUNT</h2>
+      <a class="sidebar-row" href="/orders"><span aria-hidden="true">▤</span> My Orders <span class="sidebar-chevron">↗</span></a>
+      <a class="sidebar-row" href="https://discord.gg/HYepxSmhKY" target="_blank" rel="noopener noreferrer"><span aria-hidden="true">◉</span> Discord Support <span class="sidebar-chevron">↗</span></a>
+    </div>
+  </aside>
+
+  <div class="shop-main">
+    <div class="shop-heading">
+      <div>
+        <span class="section-kicker">THE COLLECTION</span>
+        <h2>Our Products <span aria-hidden="true">↘</span></h2>
+      </div>
+      <label class="catalog-search">
+        <span aria-hidden="true">⌕</span>
+        <span class="sr-only">Search products</span>
+        <input id="catalog-search-input" type="search" placeholder="Search products..." autocomplete="off">
+      </label>
+    </div>
+
+    {% if settings.show_customer_count and store.customerCount > 50 %}
+      <div class="trust-strip"><span class="trust-mark">✦</span> TRUSTED BY {{ store.customerCount }}+ CUSTOMERS</div>
+    {% endif %}
+
+    {% if catalogUnavailable %}
+      <div id="catalog-unavailable" role="alert" class="catalog-message">
+        <p>We couldn't load the products right now.</p>
+        <a href="">Reload page</a>
+      </div>
+    {% else %}
+      {% assign visible_product_count = 0 %}
+      <ul id="product-grid" class="product-grid">
+        {% for product in products %}
+          {% assign product_hidden = false %}
+          {% if selected_category %}
+            {% unless selected_category.productIds contains product.id %}
+              {% assign product_hidden = true %}
+            {% endunless %}
+          {% endif %}
+          {% unless product_hidden %}
+            {% assign visible_product_count = visible_product_count | plus: 1 %}
+          {% endunless %}
+          <li data-category-product="{{ product.id }}" data-category-hidden="{% if product_hidden %}true{% else %}false{% endif %}" data-product-search="{{ product.name | downcase }} {{ product.description | strip_html | downcase }}" {% if product_hidden %}hidden{% endif %}>
+            {% render 'product-card', product: product, hidden: product_hidden %}
+          </li>
+        {% endfor %}
+      </ul>
+      <p id="category-empty" {% if visible_product_count > 0 %}hidden{% endif %} class="catalog-message">
+        No products are available in {% if selected_category %}{{ selected_category.name }}{% else %}this collection{% endif %} yet.
+      </p>
+      <p id="catalog-search-empty" hidden class="catalog-message">No products match your search.</p>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+  (() => {
+    const input = document.getElementById('catalog-search-input');
+    const grid = document.getElementById('product-grid');
+    if (!input || !grid) return;
+    const items = Array.from(grid.querySelectorAll(':scope > li'));
+    const searchEmpty = document.getElementById('catalog-search-empty');
+    const categoryEmpty = document.getElementById('category-empty');
+    const update = () => {
+      const query = input.value.trim().toLocaleLowerCase();
+      let visible = 0;
+      items.forEach((item) => {
+        const categoryHidden = item.dataset.categoryHidden === 'true';
+        const matches = !query || (item.dataset.productSearch || '').includes(query);
+        const hidden = categoryHidden || !matches;
+        item.hidden = hidden;
+        if (!hidden) visible += 1;
+      });
+      if (searchEmpty) searchEmpty.hidden = !(query && visible === 0);
+      if (categoryEmpty) categoryEmpty.hidden = !(visible === 0 && !query);
+    };
+    input.addEventListener('input', update);
+  })();
+</script>
