@@ -85,7 +85,37 @@
         <a href="">Reload page</a>
       </div>
     {% else %}
-      {% assign sorted_products = products | sort: 'name' %}
+      {%- assign sort_entries = '' -%}
+      {%- assign digits = '0123456789' -%}
+      {%- for item in products -%}
+        {%- assign normalized_name = item.name | strip | downcase -%}
+        {%- assign characters = normalized_name | split: '' -%}
+        {%- assign number_prefix = '' -%}
+        {%- for character in characters -%}
+          {%- if digits contains character -%}
+            {%- assign number_prefix = number_prefix | append: character -%}
+          {%- else -%}
+            {%- break -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if number_prefix != '' -%}
+          {%- assign padded_number = number_prefix | prepend: '00000000000000000000' | slice: -20, 20 -%}
+          {%- assign sort_key = '0' | append: padded_number | append: ':' | append: normalized_name -%}
+        {%- else -%}
+          {%- assign sort_key = '1' | append: normalized_name -%}
+        {%- endif -%}
+        {%- unless forloop.first -%}
+          {%- assign sort_entries = sort_entries | append: '|||' -%}
+        {%- endunless -%}
+        {%- assign sort_entries = sort_entries | append: sort_key | append: '~~~' | append: forloop.index0 -%}
+      {%- endfor -%}
+      {%- assign sorted_entries = sort_entries | split: '|||' | sort -%}
+      {%- assign sorted_products = products | slice: 0, 0 -%}
+      {%- for entry in sorted_entries -%}
+        {%- assign product_index = entry | split: '~~~' | last | plus: 0 -%}
+        {%- assign product_slice = products | slice: product_index, 1 -%}
+        {%- assign sorted_products = sorted_products | concat: product_slice -%}
+      {%- endfor -%}
       {% assign visible_product_count = 0 %}
       <ul id="product-grid" class="product-grid">
         {% for product in sorted_products %}
