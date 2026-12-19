@@ -85,9 +85,10 @@
         <a href="">Reload page</a>
       </div>
     {% else %}
+      {% assign sorted_products = products | sort: 'name' %}
       {% assign visible_product_count = 0 %}
       <ul id="product-grid" class="product-grid">
-        {% for product in products %}
+        {% for product in sorted_products %}
           {% assign product_hidden = false %}
           {% if selected_category %}
             {% unless selected_category.productIds contains product.id %}
